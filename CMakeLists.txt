@@ -353,15 +353,6 @@ mytoml_make_library(Mytoml
 
 set(MYTOML_EXPORT_TARGETS mytoml)
 
-# define the mytomlc target
-if(MYTOML_BUILD_CMYTOML)
-    mytoml_make_library(MytomlC
-                        SOURCES src/mytoml.c
-                        DEPENDS Mytoml::Mytoml
-                        )
-    list(APPEND MYTOML_EXPORT_TARGETS mytomlc)
-endif()
-
 if(MYTOML_BUILD_MODULE AND MYTOML_MODULES_SUPPORTED)
     add_subdirectory(src/modules)
 endif()
